@@ -1,0 +1,17 @@
+<div class="tasks px-3 py-3">
+    <div class="head mb-4 d-flex justify-content-between align-items-center">
+        <h4>{{userTask().name}}'s Tasks</h4>
+        <button class="btn  btn-success" (click)="changeActive()">Add Task</button>
+    </div>
+    <div class="body">
+        @for (task of getTask; track task.id) {
+            <app-task [task]="task"></app-task>
+        }@empty {
+            <p class="py-5 p-auto">No Tasks available for this user.</p>
+        }
+    </div>
+</div>
+
+@if (isActive()) {
+<app-new-task [userId]="userTask().id" (click)="toggleActive()" (cancelShowPopup)="toggleActive()"></app-new-task>
+}

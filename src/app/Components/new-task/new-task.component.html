@@ -1,0 +1,36 @@
+<div class="popup d-flex justify-content-center align-items-center">
+    <div class="box px-3 py-3" (click)="$event.stopPropagation()">
+        <div class="head">
+            <h3>Add Your Task</h3>
+        </div>
+        <div class="body">
+            <form #myform="ngForm" ngForm (submit)="addTask(myform)">
+                <div class="form-group mb-3">
+                    <label class="me-2 mb-2" for="Title">Title :</label>
+                    <input type="text" name="title" id="Title" class="form-control" #title="ngModel" ngModel required>
+                    @if ( title.getError('required') && title.touched) {
+                        <p class="alert alert-danger mt-2">This field is required</p>
+                    }
+                </div>
+                <div class="form-group mb-3">
+                    <label class="me-2 mb-2" for="Summary">Summary :</label>
+                    <textarea name="summary" cols="15" rows="5" class="form-control" id="Summary" #summary="ngModel" required ngModel></textarea>
+                    @if ( summary.getError('required') && summary.touched) {
+                    <p class="alert alert-danger mt-2">This field is required</p>
+                    }
+                </div>  
+                <div class="form-group mb-3">
+                    <label class="me-2 mb-2" for="Date">Date :</label>
+                    <input type="date" name="date" id="Date" class="form-control" #date="ngModel" required ngModel>
+                    @if ( date.getError('required') && date.touched) {
+                    <p class="alert alert-danger mt-2">This field is required</p>
+                    }
+                </div>
+                <div class="form-group mb-3 d-flex justify-content-end align-items-center">
+                    <button class="btn btn-secondary me-2"  (click)="fireEventCancel();$event.stopPropagation()" >Cancel</button>
+                    <button class="btn btn-success" type="submit">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="container">
+    <app-header></app-header>
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="item">
+                @for (user of users(); track user.id) {
+                <app-user [user]="user" (click)="updateSelectedUser(user)" [isUserSelected]="user.id == selectedUser?.id"></app-user>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="item">
+                @if (selectedUser) {
+                <app-tasks [userTask]="selectedUser"></app-tasks>
+                }@else {
+                <h3 class="pt-3">Select a User To see Their Tasks!</h3>
+                }
+            </div>
+        </div>
+    </div>
+</div>

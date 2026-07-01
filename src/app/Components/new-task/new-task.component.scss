@@ -1,0 +1,30 @@
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    backdrop-filter: blur(2px);
+    background-color: rgba(0, 0, 0, 0.5);
+
+    .box {
+        background-color: #433352;
+        border-radius: 10px;
+        width: 40%;
+
+        textarea {
+            resize: none;
+        }
+
+        .form-control {
+            box-shadow: none;
+            border: none;
+        }
+
+        .alert {
+            font-size: 12px;
+            font-weight: 600;
+        }
+    }
+}

@@ -1,0 +1,6 @@
+<div class="task mb-3 py-4 px-3">
+    <h5><span class="fw-bolder">Title :</span> {{task().title}}</h5>
+    <h6 class="mb-2"><span class="fw-bolder">Date :</span> {{task().date | date : 'fullDate'}}</h6>
+    <p><span class="fw-bolder">Summary :</span> {{task().summary}}</p>
+    <button class="btn btn-success ms-auto d-block" (click)="completeTask(task().id)">Complete</button>
+</div>
